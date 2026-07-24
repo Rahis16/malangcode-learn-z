@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 1. ADDED: User model to hold synced profiles from Supabase Auth
+model User {
+  id         Int      @id @default(autoincrement())
+  supabaseId String   @unique // Stores the UUID from Supabase auth.users
+  email      String   @unique
+  name       String?
+  createdAt  DateTime @default(now())
+  
+  // Relations
+  posts      Post[]   // A user can have many posts
+  profile    Profile? // One-to-one relation
+}
+
+model Profile {
+  id        Int      @id @default(autoincrement())
+  contact   String?
+  hobbies   String[]
+  level     String?
+  
+  // One-to-one relation with User
+  userId    Int      @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// 2. UPDATED: Connected Post model to the new User model
+model Post { 
+  id        Int      @id @default(autoincrement()) 
+  title     String
+  content   String?
+  published Boolean  @default(false) 
+  
+  // Relations
+  authorId  Int      // Foreign key linking to User.id
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+}

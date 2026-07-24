@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+@variant brand (&:where(.brand, .brand *));
+@variant glass (&:where(.glass, .glass *));
+
+/* ==========================================
+   MalangCode Global Styles - Last Updated: 2026-07-24
+   ========================================== */
+
+/* 1. Light Theme */
+:root, .light, [data-theme='light'] {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F1F5F9;
+  --text-primary: #000000;
+  --text-secondary: #334155;
+  --border-color: rgba(0, 0, 0, 0.06);
+  --accent-color: #4F46E5;
+  --accent-glow: #6366F1;
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --card-bg: #FFFFFF;
+  --skeleton-bg: #e2e8f0;
+
+  /* Semantic theme mappings */
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --border: var(--border-color);
+  --card: var(--bg-secondary);
+  --card-foreground: var(--text-primary);
+  --primary: var(--accent-color);
+  --primary-foreground: #ffffff;
+  --muted: var(--bg-tertiary);
+  --muted-foreground: var(--text-secondary);
+}
+
+/* 2. Dark Theme (Navy Blue #0F172A with Purple Accent) */
+.dark, [data-theme='dark'] {
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --bg-tertiary: #334155;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --accent-color: #7E22CE;
+  --accent-glow: #A855F7;
+  --glass-bg: rgba(15, 23, 42, 0.8);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --skeleton-bg: #1e293b;
+
+  /* Semantic theme mappings */
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --border: var(--border-color);
+  --card: var(--bg-secondary);
+  --card-foreground: var(--text-primary);
+  --primary: var(--accent-color);
+  --primary-foreground: #ffffff;
+  --muted: var(--bg-tertiary);
+  --muted-foreground: var(--text-secondary);
+}
+
+/* 3. Brand Theme (Pure Black with Indigo Accent) */
+.brand, [data-theme='brand'] {
+  --bg-primary: #000000;
+  --bg-secondary: #111111;
+  --bg-tertiary: #222222;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --accent-color: #6366F1;
+  --accent-glow: #818CF8;
+  --glass-bg: rgba(0, 0, 0, 0.8);
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --skeleton-bg: #1e293b;
+
+  /* Semantic theme mappings */
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --border: var(--border-color);
+  --card: var(--bg-secondary);
+  --card-foreground: var(--text-primary);
+  --primary: var(--accent-color);
+  --primary-foreground: #ffffff;
+  --muted: var(--bg-tertiary);
+  --muted-foreground: var(--text-secondary);
+}
+
+/* 4. Glassmorphic Theme (Light Glassmorphic with Modern UI) */
+.glass, [data-theme='glass'] {
+  --bg-primary: #f0f4f8;
+  --bg-secondary: rgba(255, 255, 255, 0.45);
+  --bg-tertiary: rgba(255, 255, 255, 0.65);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-color: rgba(15, 23, 42, 0.08);
+  --accent-color: #3b82f6;
+  --accent-glow: #60a5fa;
+  --glass-bg: rgba(255, 255, 255, 0.35);
+  --card-bg: rgba(255, 255, 255, 0.45);
+  --skeleton-bg: #e2e8f0;
+
+  /* Semantic theme mappings */
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --border: var(--border-color);
+  --card: var(--bg-secondary);
+  --card-foreground: var(--text-primary);
+  --primary: var(--accent-color);
+  --primary-foreground: #ffffff;
+  --muted: var(--bg-tertiary);
+  --muted-foreground: var(--text-secondary);
+}
+
+@theme {
+  /* MalangCode Theme Mappings */
+  --color-brand-purple: var(--accent-color);
+  --color-brand-accent: var(--accent-glow);
+  --color-brand-navy: #0F172A;
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-bg-main: var(--bg-primary);
+  --color-bg-alt: var(--bg-secondary);
+
+  /* Semantic Mappings for components */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Keyframe Animations */
+  --animate-blob: blob 10s infinite ease-in-out;
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+  --animate-fade-in-down: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-in: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes blob {
+    0%, 100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.15);
+    }
+    66% {
+      transform: translate(-30px, 30px) scale(0.9);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+.glass-morphism {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-glow) 0%, var(--accent-color) 50%, var(--text-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--accent-color) 100%);
+}
+
+.gradient-border {
+  border: 2px solid transparent;
+  background: linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
+              linear-gradient(135deg, var(--accent-glow), var(--accent-color)) border-box;
+}
+
+/* Custom Utilities for Theme-Aware Colors */
+.bg-primary { background-color: var(--bg-primary); }
+.bg-secondary { background-color: var(--bg-secondary); }
+.bg-tertiary { background-color: var(--bg-tertiary); }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+
+.border-primary {
+  border-color: var(--border-color);
+}
+
+/* Theme-aware Logo Visibility */
+.logo-nav, .logo-hero {
+  transition: filter 0.3s ease;
+}
+
+[data-theme='light'] .logo-nav {
+  filter: brightness(0);
+}
+
+[data-theme='light'] .logo-hero {
+  filter: none;
+}
+
+[data-theme='dark'] .logo-nav,
+[data-theme='dark'] .logo-hero {
+  filter: brightness(1.1);
+}
+
+@utility animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+@utility animation-delay-4000 {
+  animation-delay: 4s;
+}
