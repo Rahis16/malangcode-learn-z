@@ -1,12 +1,12 @@
 import express from 'express';
 import cors from 'cors';
 import morgan from 'morgan'; // ⚡ Import the logger
-import postRoutes from './routes/post.routes';
+import postRoutes from './modules/posts/routes/post.routes';
 import { errorHandler } from './middleware/errorHandler';
-import authRoutes from './routes/auth.routes';
+import authRoutes from './modules/auth/routes/auth.routes';
 import cookieParser from 'cookie-parser'; // ⚡ Add this import
 import { csrfGuard } from './middleware/csrfGuard';
-import userRoutes from './routes/user.routes';
+import userRoutes from './modules/user/routes/user.routes';
 
 const app = express();
 
@@ -18,6 +18,7 @@ const allowedOrigin = process.env.CLIENT_URL || 'http://localhost:3000';
 // ----------------------------------------------------
 // ⚡ Mount Morgan logger first to track absolutely everything
 app.use(morgan('dev'));
+
 // Middlewares
 app.use(
   cors({

@@ -1,24 +1,11 @@
 import { Request, Response, NextFunction } from 'express';
-import { createClient } from '@supabase/supabase-js';
-import { AppError } from '../middleware/errorHandler';
+import { AppError } from '../../../middleware/errorHandler';
+import getSupabaseClient from '../../../lib/supabaseClient';
 
-const supabaseUrl = process.env.SUPABASE_URL!;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY!;
+const supabase = getSupabaseClient();
 
-// Initialize Supabase Client
-// Initialize Supabase Client with explicit backend options
-const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-  auth: {
-    flowType: 'pkce',
-    persistSession: false,
-    autoRefreshToken: false,   // 🚫 Prevents Supabase from spinning up background token timers on boot
-    detectSessionInUrl: false   // 🚫 Stops it from trying to read browser window URLs on a backend server
-  }
-});
+// 1. Initiates Google OAuth and redirects the browser
 
-/**
- * 1. Initiates Google OAuth and redirects the browser
- */
 export const loginWithGoogle = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { data, error } = await supabase.auth.signInWithOAuth({
@@ -36,9 +23,9 @@ export const loginWithGoogle = async (req: Request, res: Response, next: NextFun
     next(error);
   }
 };
-/**
- * 2. Handles the callback from Google/Supabase
- */
+
+//  2. Handles the callback from Google/Supabase
+
 export const oauthCallback = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const code = req.query.code as string;

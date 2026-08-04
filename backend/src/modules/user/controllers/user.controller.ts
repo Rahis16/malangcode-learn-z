@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express'; // ⚡ Using standard Express Request now
-import { AppError } from '../middleware/errorHandler';
-import { prisma } from '../lib/prisma';
+import { AppError } from '../../../middleware/errorHandler';
+import { prisma } from '../../../lib/prisma';
 
 /**
  * Retrieves the currently logged-in user profile details

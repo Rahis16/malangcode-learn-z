@@ -1,4 +1,4 @@
-import {prisma} from '../lib/prisma'
+import {prisma} from '../../../lib/prisma';
 
 export const createPost = async (supabaseId: string, title: string, content?: string) => {
   // 1. Locate the existing user synced via our DB trigger
@@ -19,3 +19,7 @@ export const createPost = async (supabaseId: string, title: string, content?: st
     }
   });
 };
+
+export function getAllPosts() {
+  throw new Error('Function not implemented.');
+}

@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import * as postService from '../services/post.service';
-import { AppError } from '../middleware/errorHandler';
+import { AppError } from '../../../middleware/errorHandler';
 
 export const getPosts = async (req: Request, res: Response, next: NextFunction) => {
   try {

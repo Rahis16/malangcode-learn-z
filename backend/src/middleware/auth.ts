@@ -1,25 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
-import { createClient, SupabaseClient, User } from '@supabase/supabase-js';
+import { User } from '@supabase/supabase-js';
 import { AppError } from './errorHandler';
-
-const supabaseUrl = process.env.SUPABASE_URL!;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY!;
-
-let supabase: SupabaseClient | null = null;
-
-const getSupabaseClient = () => {
-  if (!supabase) {
-    supabase = createClient(supabaseUrl, supabaseAnonKey, {
-      auth: {
-        flowType: 'pkce',
-        persistSession: false,
-        autoRefreshToken: false, 
-        detectSessionInUrl: false
-      }
-    });
-  }
-  return supabase;
-};
+import getSupabaseClient from '../lib/supabaseClient';
 
 declare global {
   namespace Express {

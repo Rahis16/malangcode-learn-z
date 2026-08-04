@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireAuth } from '../middleware/auth'; // 👈 Check this path!
+import { requireAuth } from '../../../middleware/auth'; // 👈 Check this path!
 import { getUserProfile, updateUserProfile } from '../controllers/user.controller';
 
 const router = Router();
