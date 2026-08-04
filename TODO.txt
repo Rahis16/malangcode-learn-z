@@ -1,0 +1,4 @@
+TODO Lists:
+
+1. Updating the backend structure ✔
+2. Using the next js frontend with the proxy requests for http ✖
