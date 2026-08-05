@@ -16,11 +16,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setIsMounted(true);
     const savedTheme = localStorage.getItem('theme');
-    const initialTheme = (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'brand' || savedTheme === 'glass')
-      ? savedTheme
+    const initialTheme = (savedTheme === 'light' || savedTheme === 'dark')
+      ? savedTheme as 'light' | 'dark'
       : 'dark';
     useThemeStore.setState({ theme: initialTheme });
-    document.documentElement.classList.remove('light', 'dark', 'brand', 'glass');
+    document.documentElement.classList.remove('light', 'dark');
     document.documentElement.classList.add(initialTheme);
   }, []);
 

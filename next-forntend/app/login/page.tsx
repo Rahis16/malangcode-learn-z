@@ -27,7 +27,7 @@ export default function LoginPage() {
       <div className="absolute top-6 right-6">
         {mounted && (
           <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
-            {(['light', 'dark', 'brand', 'glass'] as const).map((t) => (
+            {(['light', 'dark'] as const).map((t) => (
               <button
                 key={t}
                 onClick={() => setTheme(t)}

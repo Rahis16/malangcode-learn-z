@@ -57,7 +57,7 @@ privateApi.interceptors.response.use(
         return privateApi(originalRequest);
       } catch (refreshError) {
         // Refresh token is also dead or missing -> Clear local state and boot them to login
-        console.error('Session completely expired. Clearing client session...');
+        console.warn('Session completely expired. Clearing client session...');
         if (onSessionExpiredCallback) {
           onSessionExpiredCallback();
         }

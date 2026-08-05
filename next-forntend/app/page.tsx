@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { useThemeStore } from '../store/themeStore';
-import { 
-  Rocket, 
-  ShieldCheck, 
-  Zap, 
-  Palette, 
-  ArrowRight, 
-  Sparkles, 
-  Moon, 
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { useThemeStore } from "../store/themeStore";
+import {
+  Rocket,
+  ShieldCheck,
+  Zap,
+  Palette,
+  ArrowRight,
+  Sparkles,
+  Moon,
   Sun,
   Layers,
-  Laptop
-} from 'lucide-react';
+  Laptop,
+} from "lucide-react";
 
 const PublicHeader = () => {
   const { theme, setTheme } = useThemeStore();
@@ -35,14 +35,14 @@ const PublicHeader = () => {
       <div className="flex items-center gap-4">
         {mounted && (
           <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
-            {(['light', 'dark', 'brand', 'glass'] as const).map((t) => (
+            {(["light", "dark"] as const).map((t) => (
               <button
                 key={t}
                 onClick={() => setTheme(t)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                   theme === t
-                    ? 'bg-primary text-primary-foreground shadow'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? "bg-primary text-primary-foreground shadow"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {t}
@@ -52,7 +52,7 @@ const PublicHeader = () => {
         )}
         <Link
           href="/login"
-          className="px-5 py-2 text-sm font-semibold text-white bg-primary hover:opacity-90 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
+          className="px-5 py-2 text-sm font-semibold text-foreground bg-primary hover:opacity-90 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
         >
           Sign In
         </Link>
@@ -79,7 +79,7 @@ export default function LandingPage() {
 
         {/* Hero Title */}
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 max-w-3xl leading-tight">
-          Supercharge Your Workflow with{' '}
+          Supercharge Your Workflow with{" "}
           <span className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
             SaaS Core Console
           </span>
@@ -87,14 +87,15 @@ export default function LandingPage() {
 
         {/* Subtitle */}
         <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
-          The ultimate control center for developers, makers, and innovators. Organize, sync, and deploy with top-tier aesthetics.
+          The ultimate control center for developers, makers, and innovators.
+          Organize, sync, and deploy with top-tier aesthetics.
         </p>
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 mb-16">
           <Link
             href="/login"
-            className="px-8 py-4 text-base font-bold text-white bg-primary hover:opacity-90 rounded-2xl shadow-xl shadow-indigo-500/20 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2"
+            className="px-8 py-4 text-base font-bold text-foreground bg-primary hover:opacity-90 rounded-2xl shadow-xl shadow-indigo-500/20 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2"
           >
             Get Started Free <ArrowRight className="w-5 h-5" />
           </Link>
@@ -107,14 +108,18 @@ export default function LandingPage() {
         </div>
 
         {/* Feature Grid */}
-        <section id="features" className="grid md:grid-cols-3 gap-8 w-full text-left mt-8">
+        <section
+          id="features"
+          className="grid md:grid-cols-3 gap-8 w-full text-left mt-8"
+        >
           <div className="p-8 rounded-3xl bg-card border border-border shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/50">
             <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-6">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold mb-3">Supabase Secure Auth</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              State-of-the-art secure Google OAuth flow with HttpOnly cookies preventing any XSS vulnerabilities.
+              State-of-the-art secure Google OAuth flow with HttpOnly cookies
+              preventing any XSS vulnerabilities.
             </p>
           </div>
 
@@ -124,17 +129,18 @@ export default function LandingPage() {
             </div>
             <h3 className="text-xl font-bold mb-3">Fast Prisma Sync</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Database schema updates synchronized directly to Postgres with Prisma. Instant profile details hydration.
+              Database schema updates synchronized directly to Postgres with
+              Prisma. Instant profile details hydration.
             </p>
           </div>
 
           <div className="p-8 rounded-3xl bg-card border border-border shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/50">
-            <div className="w-12 h-12 rounded-2xl bg-pink-500/10 text-pink-500 flex items-center justify-center mb-6">
+            <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-6">
               <Palette className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold mb-3">4 Global UI Themes</h3>
+            <h3 className="text-xl font-bold mb-3">Classic UI Themes</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Switch seamlessly between Light (Google AI Studio style), Dark, Brand, and Glassmorphic themes.
+              Switch seamlessly between Light (Google AI Studio style) and Dark (Amazing indigo accent) themes.
             </p>
           </div>
         </section>

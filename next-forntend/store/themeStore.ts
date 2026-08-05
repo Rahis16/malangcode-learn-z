@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type ThemeType = 'light' | 'dark' | 'brand' | 'glass';
+export type ThemeType = 'light' | 'dark';
 
 interface ThemeState {
   theme: ThemeType;
@@ -15,7 +15,7 @@ export const useThemeStore = create<ThemeState>((set) => {
       if (typeof window !== 'undefined') {
         localStorage.setItem('theme', theme);
         // Remove all theme classes to prevent mixing styles
-        document.documentElement.classList.remove('light', 'dark', 'brand', 'glass');
+        document.documentElement.classList.remove('light', 'dark');
         // Apply the newly selected theme class
         document.documentElement.classList.add(theme);
       }

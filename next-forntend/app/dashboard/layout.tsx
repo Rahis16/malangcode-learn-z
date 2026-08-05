@@ -52,10 +52,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   };
 
   const themesList = [
-    { id: 'light' as ThemeType, label: 'Light System', desc: 'Google AI Studio & ElevenLabs', icon: Sun },
-    { id: 'dark' as ThemeType, label: 'Dark Navy Purple', desc: 'Navy base, purple accents', icon: Moon },
-    { id: 'brand' as ThemeType, label: 'MalangCode Indigo', desc: 'Black base, indigo accents', icon: Sparkles },
-    { id: 'glass' as ThemeType, label: 'Light Glassmorphic', desc: 'Translucent modern light UI', icon: Layers },
+    { id: 'light' as ThemeType, label: 'Light Theme', desc: 'Google AI Studio & ElevenLabs', icon: Sun },
+    { id: 'dark' as ThemeType, label: 'Dark Theme', desc: 'Amazing indigo accent theme', icon: Moon },
   ];
 
   const ActiveThemeIcon = () => {
